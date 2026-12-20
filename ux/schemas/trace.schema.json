@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UXAssay trace",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "ux-trace/1.0"
+    },
+    "kind": {
+      "enum": [
+        "fixture",
+        "observation"
+      ]
+    },
+    "producer": {
+      "type": "string"
+    },
+    "subjectSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$"
+          },
+          "input": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$"
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$"
+            },
+            "minItems": 0,
+            "maxItems": 32,
+            "uniqueItems": true
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$"
+                },
+                "to": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "feedback": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$"
+                  },
+                  "minItems": 0,
+                  "maxItems": 32,
+                  "uniqueItems": true
+                },
+                "operable": {
+                  "type": "boolean"
+                },
+                "adapted": {
+                  "type": "boolean"
+                },
+                "confirmed": {
+                  "type": "boolean"
+                },
+                "retained": {
+                  "type": "boolean"
+                },
+                "choices": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "actions": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "reported": {
+                  "enum": [
+                    "active",
+                    "interrupted",
+                    "error",
+                    "complete",
+                    "exit"
+                  ]
+                },
+                "review": {
+                  "type": "object",
+                  "properties": {
+                    "reviewer": {
+                      "type": "string"
+                    },
+                    "understood": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "reviewer",
+                    "understood"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "action",
+                "to"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "profile",
+          "input",
+          "conditions",
+          "steps"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 512
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "kind",
+    "producer",
+    "subjectSha256",
+    "runs"
+  ],
+  "additionalProperties": false
+}

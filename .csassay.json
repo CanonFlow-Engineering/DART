@@ -1,0 +1,49 @@
+{
+  "profile": "native",
+  "release": {
+    "allowPreviewToolchain": true,
+    "requiredTargetFrameworks": [
+      "net11.0"
+    ],
+    "requiredRules": [
+      "CSAI0001",
+      "CSAI0002",
+      "CSAN0001",
+      "CSAN0002",
+      "CSAN0003",
+      "CSAN0004",
+      "CSAP0001"
+    ],
+    "tests": [
+      {
+        "input": "tests/Dart.UI.Tests/Dart.UI.Tests.csproj",
+        "configuration": "Release",
+        "noBuild": false,
+        "minimumExpectedTests": 10
+      }
+    ]
+  },
+  "boundaries": {
+    "coreProjects": [
+      "ui/Dart.UI.Contracts/Dart.UI.Contracts.csproj"
+    ],
+    "shellProjects": [
+      "ui/Dart.UI.Avalonia/Dart.UI.Avalonia.csproj",
+      "tests/Dart.UI.Tests/Dart.UI.Tests.csproj"
+    ],
+    "coreNamespaces": [
+      "Dart.UI.Contracts"
+    ],
+    "shellNamespaces": [
+      "Dart.UI.Avalonia",
+      "Dart.UI.Tests"
+    ]
+  },
+  "representations": {
+    "resultTypes": [],
+    "optionTypes": [],
+    "closedTypes": []
+  },
+  "domainPrimitives": {},
+  "suppressions": []
+}

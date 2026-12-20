@@ -1,0 +1,51 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "dart-agent-merge",
+      "catalogId": "urn:canonflow:a2ui:dart-sonde:1",
+      "rootId": "root"
+    }
+  },
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "surfaceId": "dart-agent-merge",
+      "components": [
+        { "id": "root", "component": "Card", "child": "stack" },
+        {
+          "id": "stack",
+          "component": "Column",
+          "children": ["headerRow", "summaryText", "diffPreview", "mergeCta"]
+        },
+        { "id": "headerRow", "component": "Row", "children": ["titleText", "actorPill"] },
+        { "id": "titleText", "component": "Text", "text": { "@path": "/title" } },
+        { "id": "actorPill", "component": "StatusPill", "text": { "@path": "/actorBadge" } },
+        { "id": "summaryText", "component": "Text", "text": { "@path": "/summary" } },
+        { "id": "diffPreview", "component": "CodeBlock", "text": { "@path": "/diffPreview" } },
+        {
+          "id": "mergeCta",
+          "component": "Button",
+          "variant": "primary",
+          "actionId": "accept_agent_proposal",
+          "accessibleLabel": "Apply non-destructive 3-way merge of terminal AI agent proposal into active draft",
+          "label": { "@path": "/ctaLabel" }
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.0",
+    "updateDataModel": {
+      "surfaceId": "dart-agent-merge",
+      "path": "/",
+      "value": {
+        "title": "Terminal AI Agent Co-Edit Proposal",
+        "actorBadge": "AGENT_PROPOSAL · DRAFT_PRESERVED",
+        "summary": "Unsaved human keystrokes preserved while terminal agent updated probe assertions via MCP.",
+        "diffPreview": "@@ [Asserts] @@\n+ column \"AMOUNT\" as int == {{reservation.cents}}",
+        "ctaLabel": "Accept 3-Way Merge"
+      }
+    }
+  }
+]

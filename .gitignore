@@ -1,0 +1,12 @@
+bin/
+obj/
+artifacts/
+TestResults/
+.dart/state/
+.ux-assay/
+.packages/
+*.nupkg
+*.sock
+*.env
+*.key
+*.pem

@@ -1,0 +1,198 @@
+{
+  "$schema": "./schemas/contract.schema.json",
+  "schemaVersion": "ux-assay-contract/1.0",
+  "product": "dart-sonde-a2ui-studio",
+  "baselineDesignRevision": "0.1.0",
+  "pinnedReviewDate": "2026-12-19",
+  "formFactors": ["tablet", "web"],
+  "locales": ["en-IN", "ta-IN"],
+  "mobileBottomNavCount": 0,
+  "budgets": {
+    "primaryActionsMax": 1,
+    "decisionsPerScreenMax": 2,
+    "formFieldsMax": 4,
+    "mobileBottomNavMax": 5,
+    "tapsToFirstValueMax": 2,
+    "screensToFirstValueMax": 1,
+    "targetMinPx": 24,
+    "targetRecommendedPx": 48,
+    "tamilLineHeightMin": 1.65,
+    "jsBundleKbMax": 200
+  },
+  "tokens": {
+    "light": {
+      "canvas": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "text": "#0F172A",
+      "textSecondary": "#475569",
+      "action": "#1D4ED8",
+      "actionText": "#FFFFFF",
+      "focus": "#1D4ED8",
+      "outline": "#64748B"
+    },
+    "dark": {
+      "canvas": "#0F172A",
+      "surface": "#1E293B",
+      "text": "#F1F5F9",
+      "textSecondary": "#CBD5E1",
+      "action": "#7DD3FC",
+      "actionText": "#0F172A",
+      "focus": "#7DD3FC",
+      "outline": "#94A3B8"
+    },
+    "pairs": [
+      { "id": "body-on-surface", "foregroundKey": "text", "backgroundKey": "surface", "usage": "body-text" },
+      { "id": "secondary-on-surface", "foregroundKey": "textSecondary", "backgroundKey": "surface", "usage": "body-text" },
+      { "id": "cta-button", "foregroundKey": "actionText", "backgroundKey": "action", "usage": "ui-control" },
+      { "id": "focus-ring", "foregroundKey": "focus", "backgroundKey": "surface", "usage": "focus-ring" },
+      { "id": "control-outline", "foregroundKey": "outline", "backgroundKey": "surface", "usage": "ui-control" }
+    ],
+    "typography": [
+      { "role": "body", "fontFamily": "Inter, Noto Sans Tamil", "fontSizeRem": 1.0, "lineHeightRatio": 1.65, "scripts": ["Latin", "Tamil"] },
+      { "role": "heading", "fontFamily": "Inter, Noto Sans Tamil", "fontSizeRem": 1.25, "lineHeightRatio": 1.65, "scripts": ["Latin", "Tamil"] },
+      { "role": "identifier", "fontFamily": "IBM Plex Mono", "fontSizeRem": 0.875, "lineHeightRatio": 1.5, "scripts": ["Latin"] }
+    ],
+    "zStrata": [
+      { "name": "base", "zIndex": 0 },
+      { "name": "sticky", "zIndex": 100 },
+      { "name": "rail", "zIndex": 300 },
+      { "name": "modal", "zIndex": 800 },
+      { "name": "skip", "zIndex": 1200 }
+    ],
+    "allowStackedModals": false,
+    "reducedMotionFallback": true
+  },
+  "flows": [
+    {
+      "id": "dart-transaction-and-sonde-verify",
+      "title": "Author API Request or sonde.md, Approve Bundle Digest, and Inspect A2UI Proof",
+      "initial": "hydrating_workspace",
+      "firstValueState": "studio_ready",
+      "states": [
+        {
+          "id": "hydrating_workspace",
+          "kind": "async",
+          "screenId": "studio",
+          "timeoutMs": 3000,
+          "onFailure": "degraded_empty_workspace",
+          "resumable": false,
+          "transitions": [
+            { "event": "workspace_loaded", "target": "studio_ready", "isUserTap": false, "preservesDraft": true }
+          ]
+        },
+        {
+          "id": "degraded_empty_workspace",
+          "kind": "error",
+          "screenId": "studio",
+          "timeoutMs": null,
+          "onFailure": null,
+          "resumable": true,
+          "transitions": [
+            { "event": "open_starter_template", "target": "studio_ready", "isUserTap": true, "preservesDraft": true }
+          ]
+        },
+        {
+          "id": "studio_ready",
+          "kind": "sync",
+          "screenId": "studio",
+          "timeoutMs": null,
+          "onFailure": null,
+          "resumable": true,
+          "transitions": [
+            { "event": "run_action", "target": "executing_bounded", "isUserTap": true, "preservesDraft": true },
+            { "event": "agent_conflict_detected", "target": "agent_merge_review", "isUserTap": false, "preservesDraft": true },
+            { "event": "export_receipt", "target": "receipt_exported", "isUserTap": true, "preservesDraft": true }
+          ]
+        },
+        {
+          "id": "executing_bounded",
+          "kind": "async",
+          "screenId": "studio",
+          "timeoutMs": 15000,
+          "onFailure": "execution_error",
+          "resumable": true,
+          "transitions": [
+            { "event": "execution_completed", "target": "studio_ready", "isUserTap": false, "preservesDraft": true }
+          ]
+        },
+        {
+          "id": "execution_error",
+          "kind": "error",
+          "screenId": "studio",
+          "timeoutMs": null,
+          "onFailure": null,
+          "resumable": true,
+          "transitions": [
+            { "event": "retry_with_draft", "target": "studio_ready", "isUserTap": true, "preservesDraft": true }
+          ]
+        },
+        {
+          "id": "agent_merge_review",
+          "kind": "sync",
+          "screenId": "studio",
+          "timeoutMs": null,
+          "onFailure": null,
+          "resumable": true,
+          "transitions": [
+            { "event": "resolve_merge", "target": "studio_ready", "isUserTap": true, "preservesDraft": true }
+          ]
+        },
+        {
+          "id": "receipt_exported",
+          "kind": "terminal",
+          "screenId": "studio",
+          "timeoutMs": null,
+          "onFailure": null,
+          "resumable": true,
+          "transitions": []
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "studio",
+      "title": "DART API Transaction & Sonde A2UI Studio",
+      "layouts": {
+        "mobile": "single-column stacked cards + 48px touch controls (<600px)",
+        "tablet": "left collection rail + editor/A2UI split pane (>=600px)",
+        "web": "three-zone keyboard-first workspace: collection rail, syntax editor, A2UI cockpit (>=1024px)"
+      },
+      "primaryActions": 1,
+      "decisions": 2,
+      "formFields": 3,
+      "manualInputFieldIds": ["workspacePath", "inputVars", "editorText"],
+      "prefilledFieldIds": ["workspacePath", "inputVars"],
+      "touchTargetPx": 48,
+      "focusNotObscured": true,
+      "allowsAuthPaste": true,
+      "states": {
+        "firstRunEmpty": { "kind": "supported", "summary": "Renders starter templates for REST transaction and Sonde OKF v3 trace", "preservesDraft": true, "errorClass": null },
+        "loading": { "kind": "supported", "summary": "Bounded in-flight progress banner with Cancel control and preserved editor buffer", "preservesDraft": true, "errorClass": null },
+        "partialStale": { "kind": "supported", "summary": "Restores unsaved SQLite drafts and closed-app agent journal mutations with provenance pills", "preservesDraft": true, "errorClass": null },
+        "userError": { "kind": "supported", "summary": "Inline line/column OKF & template diagnostics without clearing user edits", "preservesDraft": true, "errorClass": "user-fixable" },
+        "systemError": { "kind": "supported", "summary": "Socket, timeout, and HTTP 5xx faults retain draft and offer idempotent retry", "preservesDraft": true, "errorClass": "retryable" },
+        "offline": { "kind": "supported", "summary": "100% local-only filesystem, Unix socket/named pipe, SQLite WAL, and offline Sonde checks", "preservesDraft": true, "errorClass": null },
+        "authPermission": { "kind": "supported", "summary": "Blocks unapproved SONDE_BUNDLE_SHA256 runs until human operator seals bundle digest", "preservesDraft": true, "errorClass": "user-fixable" },
+        "extremeContent": { "kind": "supported", "summary": "Caps live preview at max_bytes with virtualized line window and UTF-8 truncation notice", "preservesDraft": true, "errorClass": null }
+      }
+    }
+  ],
+  "a2ui": {
+    "catalog": {
+      "catalogId": "urn:canonflow:a2ui:dart-sonde:1",
+      "protocolVersion": "1.0",
+      "components": [
+        { "name": "Card", "interactive": false, "requiresAccessibleLabel": false, "minTargetPx": 0, "allowsRawHtmlOrScript": false },
+        { "name": "Column", "interactive": false, "requiresAccessibleLabel": false, "minTargetPx": 0, "allowsRawHtmlOrScript": false },
+        { "name": "Row", "interactive": false, "requiresAccessibleLabel": false, "minTargetPx": 0, "allowsRawHtmlOrScript": false },
+        { "name": "Text", "interactive": false, "requiresAccessibleLabel": false, "minTargetPx": 0, "allowsRawHtmlOrScript": false },
+        { "name": "StatusPill", "interactive": false, "requiresAccessibleLabel": false, "minTargetPx": 0, "allowsRawHtmlOrScript": false },
+        { "name": "CodeBlock", "interactive": false, "requiresAccessibleLabel": false, "minTargetPx": 0, "allowsRawHtmlOrScript": false },
+        { "name": "Button", "interactive": true, "requiresAccessibleLabel": true, "minTargetPx": 48, "allowsRawHtmlOrScript": false }
+      ]
+    },
+    "streams": []
+  },
+  "waivers": []
+}

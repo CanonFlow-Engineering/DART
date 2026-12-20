@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UXAssay empirical attestations",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "enum": [
+          "keyboard-happy-path",
+          "talkback-happy-path",
+          "voiceover-happy-path",
+          "seq-study"
+        ]
+      },
+      "uiClosureSha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "reviewer": {
+        "type": "string"
+      },
+      "recordedAt": {
+        "type": "string",
+        "format": "date"
+      },
+      "passed": {
+        "type": "boolean"
+      },
+      "seqScore": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "taskSuccessRate": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "offlineDataLossCount": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "samples": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "participant": {
+              "type": "string"
+            },
+            "score": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 7
+            },
+            "completed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "participant",
+            "score",
+            "completed"
+          ]
+        },
+        "minItems": 0
+      }
+    },
+    "required": [
+      "kind",
+      "uiClosureSha256",
+      "reviewer",
+      "recordedAt",
+      "passed",
+      "offlineDataLossCount"
+    ]
+  },
+  "minItems": 0
+}

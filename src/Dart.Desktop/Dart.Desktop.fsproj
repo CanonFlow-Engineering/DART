@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>dart-desktop</AssemblyName>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dart.Core\Dart.Core.fsproj" />
+    <ProjectReference Include="..\Dart.Engine\Dart.Engine.fsproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Dart.UI.Contracts">
+      <HintPath>..\..\ui\Dart.UI.Contracts\bin\Release\net11.0\Dart.UI.Contracts.dll</HintPath>
+    </Reference>
+    <Reference Include="Dart.UI.Avalonia">
+      <HintPath>..\..\ui\Dart.UI.Avalonia\bin\Release\net11.0\Dart.UI.Avalonia.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Avalonia.Skia" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="FSharp.Core" />
+  </ItemGroup>
+</Project>

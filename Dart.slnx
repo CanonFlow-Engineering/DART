@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="ui/Dart.UI.Contracts/Dart.UI.Contracts.csproj" />
+  <Project Path="ui/Dart.UI.Avalonia/Dart.UI.Avalonia.csproj" />
+  <Project Path="tests/Dart.UI.Tests/Dart.UI.Tests.csproj" />
+  <Project Path="src/Dart.Core/Dart.Core.fsproj" />
+  <Project Path="src/Dart.Engine/Dart.Engine.fsproj" />
+  <Project Path="src/Dart.Cli/Dart.Cli.fsproj" />
+  <Project Path="src/Dart.Desktop/Dart.Desktop.fsproj" />
+  <Project Path="tests/Dart.Tests/Dart.Tests.fsproj" />
+</Solution>

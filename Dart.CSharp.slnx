@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ui/Dart.UI.Contracts/Dart.UI.Contracts.csproj" />
+  <Project Path="ui/Dart.UI.Avalonia/Dart.UI.Avalonia.csproj" />
+  <Project Path="tests/Dart.UI.Tests/Dart.UI.Tests.csproj" />
+</Solution>

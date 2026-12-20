@@ -1,0 +1,43 @@
+{
+  "$schema": "./ux/schemas/policy.schema.json",
+  "schemaVersion": "ux-assay-policy/1.0",
+  "policyId": "cff-ux-strict",
+  "requireBehavioralEvidence": false,
+  "contractPath": "ux/ux-contract.json",
+  "composeGlobs": [],
+  "webHtmlGlobs": [],
+  "webCssGlobs": [],
+  "webScriptGlobs": [],
+  "a2uiGlobs": [
+    "a2ui/*.a2ui.json"
+  ],
+  "supportGlobs": [
+    "ui/Dart.UI.Contracts/*.cs",
+    "ui/Dart.UI.Avalonia/*.cs",
+    "ui/Dart.UI.Avalonia/*.axaml",
+    "samples/reservation-workspace/collections/*.md",
+    "samples/reservation-workspace/sonde/sonde.md"
+  ],
+  "requiredCommands": [
+    {
+      "id": "dart-ui-csharp-tests",
+      "argv": [
+        "bash",
+        "eng/run-ui-tests.sh"
+      ]
+    },
+    {
+      "id": "dart-fsharp-core-and-ipc-tests",
+      "argv": [
+        "bash",
+        "eng/run-fsharp-tests.sh"
+      ]
+    }
+  ],
+  "requireEmpiricalReleaseSignoff": true,
+  "requiredEmpiricalKinds": [
+    "keyboard-happy-path",
+    "seq-study"
+  ],
+  "minimumStudyParticipants": 5
+}

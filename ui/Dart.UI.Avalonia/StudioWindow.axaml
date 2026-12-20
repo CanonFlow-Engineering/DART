@@ -1,0 +1,153 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:Dart.UI.Avalonia"
+        x:Class="Dart.UI.Avalonia.StudioWindow"
+        Title="DART Studio" Width="1440" Height="900" MinWidth="840" MinHeight="560" FontSize="13">
+  <Window.Styles>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="5"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="LetterSpacing" Value="1.4"/>
+      <Setter Property="Foreground" Value="{DynamicResource MutedInk}"/>
+    </Style>
+    <Style Selector="Border.bar">
+      <Setter Property="Background" Value="{DynamicResource PanelFill}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Rule}"/>
+      <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="56,*,30">
+    <Border Classes="bar" Padding="16,0">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <PathIcon Width="26" Height="26" Foreground="{DynamicResource AccentInk}"
+                    Data="M1,2 L13,2 L24,13 L13,24 L1,24 L12,13 Z M1,9 L5,13 L1,17 Z"/>
+          <TextBlock Text="DART" FontSize="18" FontWeight="Bold" LetterSpacing="1.6" VerticalAlignment="Center"/>
+          <TextBlock Text="/" FontSize="18" Foreground="{DynamicResource MutedInk}" VerticalAlignment="Center"/>
+        </StackPanel>
+        <TextBlock x:Name="WorkspaceName" Grid.Column="1" Margin="12,0" FontWeight="Medium" MaxWidth="204"
+                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
+          <TextBlock x:Name="Mode" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="Medium"/>
+          <Button x:Name="ExplorerToggle" ToolTip.Tip="Toggle explorer (Ctrl+B)" AutomationProperties.Name="Toggle explorer">
+            <PathIcon Width="17" Height="17" Data="M1,2 L19,2 L19,18 L1,18 Z M3,4 L3,16 L7,16 L7,4 Z M9,4 L9,16 L17,16 L17,4 Z"/>
+          </Button>
+          <Button x:Name="InspectorToggle" ToolTip.Tip="Toggle inspector (Ctrl+I)" AutomationProperties.Name="Toggle inspector">
+            <PathIcon Width="17" Height="17" Data="M1,2 L19,2 L19,18 L1,18 Z M3,4 L3,16 L11,16 L11,4 Z M13,4 L13,16 L17,16 L17,4 Z"/>
+          </Button>
+          <Button x:Name="ThemeToggleButton" AutomationProperties.Name="Switch light or dark theme"/>
+          <Border Width="1" Margin="4,5" Background="{DynamicResource Rule}"/>
+          <Button x:Name="SaveButton" Content="Save" ToolTip.Tip="Save document (Ctrl+S)" AutomationProperties.Name="Save current document"/>
+          <Button x:Name="RunActionButton" Padding="16,8" MinHeight="40" FontWeight="SemiBold"
+                  ToolTip.Tip="Run current document (Ctrl+Enter)" AutomationProperties.Name="Run request or verify the saved trace"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1" x:Name="Panes" ColumnDefinitions="224,4,*,4,288">
+      <Border x:Name="Explorer" Background="{DynamicResource PanelFill}" Padding="10,16,10,8">
+        <Grid RowDefinitions="Auto,Auto,*">
+          <TextBlock Classes="caption" Text="EXPLORER" Margin="6,0,0,14"/>
+          <TextBox Grid.Row="1" x:Name="FilesFilter" PlaceholderText="Filter files    Ctrl+P" Margin="2,0,2,12"
+                   FontSize="13" AutomationProperties.Name="Filter workspace files"/>
+          <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="4">
+              <StackPanel x:Name="Documents" Spacing="2"/>
+              <Border Height="1" Background="{DynamicResource Rule}" Margin="4,16"/>
+              <TextBlock Classes="caption" Text="NEW FROM TEMPLATE" Margin="6,0,0,8"/>
+              <StackPanel x:Name="Templates" Spacing="4"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+      <GridSplitter x:Name="LeftSplit" Grid.Column="1" ResizeDirection="Columns" Background="{DynamicResource Rule}"/>
+      <Grid x:Name="Center" Grid.Column="2" RowDefinitions="44,Auto,*,Auto,4,224">
+        <Border Classes="bar">
+          <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="DocumentTabs" Orientation="Horizontal"/>
+          </ScrollViewer>
+        </Border>
+        <Border Grid.Row="1" x:Name="FindBar" IsVisible="False" Classes="bar" Padding="8,4">
+          <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+            <TextBox x:Name="Query" PlaceholderText="Find in source" AutomationProperties.Name="Find in source"/>
+            <Button Grid.Column="1" x:Name="FindNext" Content="Next"/>
+            <Button Grid.Column="2" x:Name="ReplaceToggle" Content="Replace"/>
+            <Button Grid.Column="3" x:Name="CloseFind" Content="Close"/>
+          </Grid>
+        </Border>
+          <ui:SourceEditor x:Name="MarkdownEditorBox" Grid.Row="2"
+                           AcceptsReturn="True" AcceptsTab="True" TextWrapping="NoWrap"
+                           FontFamily="IBM Plex Mono, DejaVu Sans Mono, Consolas, Menlo, monospace"
+                           FontSize="14" LineHeight="22" Padding="12,8,8,8" BorderThickness="0"
+                           AutomationProperties.Name="Markdown editor for dart/v1 API transactions and sonde/v3 traces">
+            <ui:SourceEditor.Template>
+              <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                  <ScrollViewer Name="PART_ScrollViewer" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <Grid ColumnDefinitions="Auto,*">
+                      <TextBlock Name="LineNumbers" TextAlignment="Right" Margin="0,0,12,0"
+                                 LineHeight="{TemplateBinding LineHeight}" IsHitTestVisible="False" />
+                      <ui:SyntaxPresenter Name="PART_TextPresenter" Grid.Column="1"
+                                          Text="{TemplateBinding Text, Mode=TwoWay}"
+                                          CaretIndex="{TemplateBinding CaretIndex}"
+                                          CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}"
+                                          CaretBrush="{TemplateBinding CaretBrush}"
+                                          SelectionStart="{TemplateBinding SelectionStart}"
+                                          SelectionEnd="{TemplateBinding SelectionEnd}"
+                                          SelectionBrush="{TemplateBinding SelectionBrush}"
+                                          TextWrapping="{TemplateBinding TextWrapping}"
+                                          LineHeight="{TemplateBinding LineHeight}"
+                                          VerticalAlignment="Top" />
+                    </Grid>
+                  </ScrollViewer>
+                </Border>
+              </ControlTemplate>
+            </ui:SourceEditor.Template>
+          </ui:SourceEditor>
+        <Border Grid.Row="3" Padding="12,6" x:Name="CheckBar" Background="{DynamicResource PanelFill}">
+          <TextBlock x:Name="DiagnosticsText" FontSize="12" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis"/>
+        </Border>
+        <GridSplitter Grid.Row="4" ResizeDirection="Rows" Background="{DynamicResource Rule}"/>
+        <Grid Grid.Row="5" RowDefinitions="Auto,*">
+          <Border Classes="bar" Padding="8,3">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+              <StackPanel x:Name="EvidenceTabs" Orientation="Horizontal" Spacing="4"/>
+            </ScrollViewer>
+          </Border>
+          <ScrollViewer Grid.Row="1" x:Name="EvidenceScroll" Padding="14,12" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="EvidenceContent" Spacing="10"/>
+          </ScrollViewer>
+        </Grid>
+      </Grid>
+      <GridSplitter x:Name="RightSplit" Grid.Column="3" ResizeDirection="Columns" Background="{DynamicResource Rule}"/>
+      <Border Grid.Column="4" x:Name="Inspector" Background="{DynamicResource PanelFill}" Padding="16,16,12,12">
+        <Grid RowDefinitions="Auto,*">
+          <TextBlock Classes="caption" Text="INSPECTOR" Margin="0,0,0,16"/>
+          <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="10">
+              <TextBlock x:Name="PlanTitle" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+              <TextBlock x:Name="PlanMeta" FontSize="12" Foreground="{DynamicResource MutedInk}" TextWrapping="Wrap"/>
+              <StackPanel x:Name="Inputs" Spacing="7"/>
+              <StackPanel x:Name="Outline" Spacing="5"/>
+              <StackPanel x:Name="Actions" Spacing="8"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+    </Grid>
+    <Border Grid.Row="2" Background="{DynamicResource PanelFill}" Padding="14,0" BorderBrush="{DynamicResource Rule}" BorderThickness="0,1,0,0">
+      <Grid ColumnDefinitions="*,Auto,Auto" VerticalAlignment="Center">
+        <TextBlock x:Name="Status" FontSize="12" TextTrimming="CharacterEllipsis"/>
+        <TextBlock Grid.Column="1" x:Name="CursorStatus" Margin="16,0" FontSize="12"/>
+        <TextBlock Grid.Column="2" Text="UTF-8    Markdown" FontSize="12" Foreground="{DynamicResource MutedInk}"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UXAssay policy",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "ux-assay-policy/1.0"
+    },
+    "policyId": {
+      "enum": [
+        "cff-ux-strict",
+        "cff-ux-balanced"
+      ]
+    },
+    "draft": {
+      "type": "boolean"
+    },
+    "contractPath": {
+      "type": "string"
+    },
+    "composeGlobs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "webHtmlGlobs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "webCssGlobs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "webScriptGlobs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "a2uiGlobs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "supportGlobs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "requiredCommands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "argv": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "journeys": {
+            "type": "object",
+            "properties": {
+              "runner": {
+                "type": "string"
+              },
+              "cases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "runner",
+              "cases"
+            ]
+          },
+          "interactions": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "type": "string"
+              },
+              "runner": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "model",
+              "runner"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "argv"
+        ],
+        "not": {
+          "required": [
+            "journeys",
+            "interactions"
+          ]
+        }
+      },
+      "minItems": 0
+    },
+    "requireEmpiricalReleaseSignoff": {
+      "type": "boolean"
+    },
+    "requiredEmpiricalKinds": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "keyboard-happy-path",
+          "talkback-happy-path",
+          "voiceover-happy-path",
+          "seq-study"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "minimumStudyParticipants": {
+      "type": "integer",
+      "minimum": 5
+    },
+    "requireBehavioralEvidence": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "policyId",
+    "contractPath",
+    "requiredCommands",
+    "requireEmpiricalReleaseSignoff"
+  ]
+}

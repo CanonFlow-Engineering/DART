@@ -1,0 +1,53 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "dart-sonde-cockpit",
+      "catalogId": "urn:canonflow:a2ui:dart-sonde:1",
+      "rootId": "root"
+    }
+  },
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "surfaceId": "dart-sonde-cockpit",
+      "components": [
+        { "id": "root", "component": "Card", "child": "stack" },
+        {
+          "id": "stack",
+          "component": "Column",
+          "children": ["headerRow", "digestLine", "lineageSummary", "driftSummary", "primaryCta"]
+        },
+        { "id": "headerRow", "component": "Row", "children": ["titleText", "verdictPill"] },
+        { "id": "titleText", "component": "Text", "text": { "@path": "/title" } },
+        { "id": "verdictPill", "component": "StatusPill", "text": { "@path": "/verdictBadge" } },
+        { "id": "digestLine", "component": "CodeBlock", "text": { "@path": "/bundleDigest" } },
+        { "id": "lineageSummary", "component": "Text", "text": { "@path": "/lineageSummary" } },
+        { "id": "driftSummary", "component": "Text", "text": { "@path": "/driftSummary" } },
+        {
+          "id": "primaryCta",
+          "component": "Button",
+          "variant": "primary",
+          "actionId": "seal_sonde_bundle",
+          "accessibleLabel": "Approve and seal Sonde bundle SHA-256 digest for read-only verification",
+          "label": { "@path": "/primaryActionLabel" }
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.0",
+    "updateDataModel": {
+      "surfaceId": "dart-sonde-cockpit",
+      "path": "/",
+      "value": {
+        "title": "Sonde Cross-Layer Lineage · Reservation Trace",
+        "verdictBadge": "PASS · READ_ONLY_VERIFIED",
+        "bundleDigest": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "lineageSummary": "5 probes checked: inventory -> reservation -> notice -> contract -> diagnosis",
+        "driftSummary": "All captured stage assertions valid; zero unredacted secrets.",
+        "primaryActionLabel": "Approve & Seal Bundle Digest"
+      }
+    }
+  }
+]

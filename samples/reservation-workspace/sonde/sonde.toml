@@ -1,0 +1,11 @@
+[bundle]
+name = "reservation-readonly-verify"
+redact_fields = ["authorization", "token", "secret", "password"]
+
+[targets.ledger]
+kind = "sqlite"
+db_path = "ledger.sqlite"
+
+[targets.dispatch]
+kind = "sqlite"
+db_path = "dispatch.sqlite"

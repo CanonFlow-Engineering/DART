@@ -1,0 +1,674 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UXAssay contract",
+  "$defs": {
+    "matrixEntry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "na"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "reason"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "supported"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "preservesDraft": {
+              "type": "boolean"
+            },
+            "errorClass": {
+              "enum": [
+                "user-fixable",
+                "retryable",
+                "degraded",
+                "fatal",
+                null
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "summary",
+            "preservesDraft"
+          ]
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "ux-assay-contract/1.0"
+    },
+    "product": {
+      "type": "string"
+    },
+    "baselineDesignRevision": {
+      "type": "string"
+    },
+    "pinnedReviewDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "mobileBottomNavCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "formFactors": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "mobile",
+          "tablet",
+          "web"
+        ]
+      },
+      "minItems": 1
+    },
+    "budgets": {
+      "type": "object",
+      "properties": {
+        "primaryActionsMax": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "decisionsPerScreenMax": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "formFieldsMax": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mobileBottomNavMax": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tapsToFirstValueMax": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "screensToFirstValueMax": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "targetMinPx": {
+          "type": "number"
+        },
+        "targetRecommendedPx": {
+          "type": "number"
+        },
+        "tamilLineHeightMin": {
+          "type": "number"
+        },
+        "jsBundleKbMax": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "primaryActionsMax",
+        "decisionsPerScreenMax",
+        "formFieldsMax",
+        "mobileBottomNavMax",
+        "tapsToFirstValueMax",
+        "screensToFirstValueMax",
+        "targetMinPx",
+        "targetRecommendedPx",
+        "tamilLineHeightMin",
+        "jsBundleKbMax"
+      ]
+    },
+    "tokens": {
+      "type": "object",
+      "properties": {
+        "light": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "description": "Hex, {alias}, css(--property), compose(Name) or dtcg(path.json#group.key)"
+          }
+        },
+        "dark": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "description": "Hex, {alias}, css(--property), compose(Name) or dtcg(path.json#group.key)"
+          }
+        },
+        "pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "foregroundKey": {
+                "type": "string"
+              },
+              "backgroundKey": {
+                "type": "string"
+              },
+              "usage": {
+                "enum": [
+                  "body-text",
+                  "large-text",
+                  "ui-control",
+                  "focus-ring"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "foregroundKey",
+              "backgroundKey",
+              "usage"
+            ]
+          },
+          "minItems": 0
+        },
+        "typography": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string"
+              },
+              "fontFamily": {
+                "type": "string"
+              },
+              "fontSizeRem": {
+                "type": "number"
+              },
+              "lineHeightRatio": {
+                "type": "number"
+              },
+              "scripts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "role",
+              "fontFamily",
+              "fontSizeRem",
+              "lineHeightRatio",
+              "scripts"
+            ]
+          },
+          "minItems": 0
+        },
+        "zStrata": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "zIndex": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "name",
+              "zIndex"
+            ]
+          },
+          "minItems": 0
+        },
+        "allowStackedModals": {
+          "type": "boolean"
+        },
+        "reducedMotionFallback": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "light",
+        "dark",
+        "pairs",
+        "typography",
+        "zStrata",
+        "allowStackedModals",
+        "reducedMotionFallback"
+      ]
+    },
+    "flows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "initial": {
+            "type": "string"
+          },
+          "firstValueState": {
+            "type": "string"
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "sync",
+                    "async",
+                    "error",
+                    "terminal"
+                  ]
+                },
+                "screenId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "timeoutMs": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "onFailure": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "resumable": {
+                  "type": "boolean"
+                },
+                "transitions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "event": {
+                        "type": "string"
+                      },
+                      "target": {
+                        "type": "string"
+                      },
+                      "isUserTap": {
+                        "type": "boolean"
+                      },
+                      "preservesDraft": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "event",
+                      "target",
+                      "isUserTap",
+                      "preservesDraft"
+                    ]
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "resumable",
+                "transitions"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "initial",
+          "firstValueState",
+          "states"
+        ]
+      },
+      "minItems": 1
+    },
+    "screens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "layouts": {
+            "type": "object",
+            "properties": {
+              "mobile": {
+                "type": "string"
+              },
+              "tablet": {
+                "type": "string"
+              },
+              "web": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "mobile",
+              "tablet",
+              "web"
+            ]
+          },
+          "primaryActions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "decisions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "formFields": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "manualInputFieldIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "prefilledFieldIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "touchTargetPx": {
+            "type": "number"
+          },
+          "focusNotObscured": {
+            "type": "boolean"
+          },
+          "allowsAuthPaste": {
+            "type": "boolean"
+          },
+          "states": {
+            "type": "object",
+            "properties": {
+              "firstRunEmpty": {
+                "$ref": "#/$defs/matrixEntry"
+              },
+              "loading": {
+                "$ref": "#/$defs/matrixEntry"
+              },
+              "partialStale": {
+                "$ref": "#/$defs/matrixEntry"
+              },
+              "userError": {
+                "$ref": "#/$defs/matrixEntry"
+              },
+              "systemError": {
+                "$ref": "#/$defs/matrixEntry"
+              },
+              "offline": {
+                "$ref": "#/$defs/matrixEntry"
+              },
+              "authPermission": {
+                "$ref": "#/$defs/matrixEntry"
+              },
+              "extremeContent": {
+                "$ref": "#/$defs/matrixEntry"
+              }
+            },
+            "required": [
+              "firstRunEmpty",
+              "loading",
+              "partialStale",
+              "userError",
+              "systemError",
+              "offline",
+              "authPermission",
+              "extremeContent"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "layouts",
+          "primaryActions",
+          "decisions",
+          "formFields",
+          "touchTargetPx",
+          "focusNotObscured",
+          "allowsAuthPaste",
+          "states"
+        ]
+      },
+      "minItems": 1
+    },
+    "a2ui": {
+      "type": "object",
+      "properties": {
+        "catalog": {
+          "type": "object",
+          "properties": {
+            "catalogId": {
+              "type": "string"
+            },
+            "protocolVersion": {
+              "type": "string"
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "interactive": {
+                    "type": "boolean"
+                  },
+                  "requiresAccessibleLabel": {
+                    "type": "boolean"
+                  },
+                  "minTargetPx": {
+                    "type": "number"
+                  },
+                  "allowsRawHtmlOrScript": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "name",
+                  "interactive",
+                  "requiresAccessibleLabel",
+                  "minTargetPx",
+                  "allowsRawHtmlOrScript"
+                ]
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "catalogId",
+            "protocolVersion",
+            "components"
+          ]
+        },
+        "streams": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "surfaceId": {
+                "type": "string"
+              },
+              "protocolVersion": {
+                "type": "string"
+              },
+              "catalogId": {
+                "type": "string"
+              },
+              "rootId": {
+                "type": "string"
+              },
+              "availableDataPaths": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 0
+              },
+              "components": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "component": {
+                      "type": "string"
+                    },
+                    "childIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 0
+                    },
+                    "dataPaths": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 0
+                    },
+                    "accessibleLabel": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "isPrimaryAction": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "component"
+                  ]
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "id",
+              "surfaceId",
+              "protocolVersion",
+              "catalogId",
+              "rootId",
+              "availableDataPaths",
+              "components"
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "catalog"
+      ]
+    },
+    "waivers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string"
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "approver": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "expires": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "ruleId",
+          "fingerprint",
+          "approver",
+          "reason",
+          "expires"
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "product",
+    "baselineDesignRevision",
+    "pinnedReviewDate",
+    "locales",
+    "mobileBottomNavCount",
+    "formFactors",
+    "budgets",
+    "tokens",
+    "flows",
+    "screens",
+    "a2ui"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "profile": "core",
+  "exclude": [
+    "**/obj/**",
+    "**/bin/**"
+  ],
+  "coreProjects": [
+    "src/Dart.Core/Dart.Core.fsproj"
+  ],
+  "shellProjects": [
+    "src/Dart.Engine/Dart.Engine.fsproj",
+    "src/Dart.Cli/Dart.Cli.fsproj",
+    "src/Dart.Desktop/Dart.Desktop.fsproj",
+    "tests/Dart.Tests/Dart.Tests.fsproj"
+  ],
+  "shellNamespaces": []
+}
