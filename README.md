@@ -59,3 +59,7 @@ dotnet src/Dart.Cli/bin/Release/net11.0/dart.dll template --id rest-idempotent-p
 # Start the bidirectional stdio MCP v2 server for terminal TUI AI agents
 dotnet src/Dart.Cli/bin/Release/net11.0/dart.dll mcp --workspace samples/reservation-workspace
 ```
+
+## License
+
+DART is licensed under the [Apache License, Version 2.0](LICENSE).
